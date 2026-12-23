@@ -11,11 +11,10 @@ public class SoapClientConfig {
 
     @Bean
     public Jaxb2Marshaller paymentMarshaller() {
-
         Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
 
         marshaller.setContextPath(
-                "tn.pi.eventi.soap.contract"
+                "tn.pi.eventisoap.soap.contract"
         );
 
         return marshaller;
@@ -26,7 +25,6 @@ public class SoapClientConfig {
             Jaxb2Marshaller paymentMarshaller) {
 
         WebServiceTemplate template = new WebServiceTemplate();
-
         template.setMarshaller(paymentMarshaller);
         template.setUnmarshaller(paymentMarshaller);
 
