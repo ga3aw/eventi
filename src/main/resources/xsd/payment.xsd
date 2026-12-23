@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema
+        xmlns:xs="http://www.w3.org/2001/XMLSchema"
+        targetNamespace="http://eventi.tn/soap/payment"
+        xmlns:tns="http://eventi.tn/soap/payment"
+        elementFormDefault="qualified">
+
+    <xs:element name="processPaymentRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="bookingId" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="processPaymentResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="bookingId" type="xs:long"/>
+                <xs:element name="paymentReference" type="xs:string" minOccurs="0"/>
+                <xs:element name="status" type="xs:string"/>
+                <xs:element name="message" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getPaymentStatusRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="bookingId" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getPaymentStatusResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="bookingId" type="xs:long"/>
+                <xs:element name="paymentReference" type="xs:string" minOccurs="0"/>
+                <xs:element name="status" type="xs:string"/>
+                <xs:element name="amount" type="xs:decimal"/>
+                <xs:element name="currency" type="xs:string"/>
+                <xs:element name="message" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
