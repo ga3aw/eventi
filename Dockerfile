@@ -16,6 +16,8 @@ RUN chmod +x mvnw && ./mvnw clean package -DskipTests
 # Stage 2: Run the application
 FROM eclipse-temurin:21-jre
 
+RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 # Copy the generated JAR from the build stage
@@ -26,3 +28,4 @@ EXPOSE 8081
 
 # Start the application
 ENTRYPOINT ["java", "-jar", "app.jar"]
+
